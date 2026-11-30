@@ -5085,10 +5085,584 @@
     "source_url": "https://www.chemshell.org/news/py-chemshell-2026-released/",
     "link_label": "官方发布页",
     "venue": "ChemShell · 软件发布"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "10.64898/2026.11.26.769339",
+    "title": "Enzymado：14 个蛋白语言模型的酶任务对照",
+    "venue": "bioRxiv · 预印本",
+    "date": "2026-11-28",
+    "cat": "必读",
+    "disp": "统一评测的 14 个模型中，2024 年 12 月之后发布的 6 个在该排行榜中居后。预测头对排名的影响与表征模型选择相当。",
+    "dirs": [
+      "酶动力学参数预测",
+      "基准与方法学",
+      "溶解度与表达"
+    ],
+    "meths": [
+      "人工智能模型",
+      "数据库与工具"
+    ],
+    "detail": "整理动力学、突变效应、功能、结合、溶解度和催化残基任务，统一清洗、数据划分和预测头，以配对重抽样与 Bradley–Terry 汇总评分。\n\n结构感知预训练在催化残基任务中表现突出，综合排名向远同源或工程案例仅部分迁移。\n\n综合榜依赖任务权重。作者数据卡显示部分随机划分让同一亲本的不同变体跨集合，应按部署任务选取隔离规则。\n\n采用前先阅读任务数据卡，以同一预测头比较人工特征、序列表示和结构表示，并按亲本及底物分组。",
+    "review": {
+      "title": "Enzymado: Are Protein Language Models Getting Better at Enzyme Tasks?",
+      "content": "整理动力学、突变效应、功能、结合、溶解度和催化残基任务，统一清洗、数据划分和预测头，以配对重抽样与 Bradley–Terry 汇总评分。",
+      "method": "整理动力学、突变效应、功能、结合、溶解度和催化残基任务，统一清洗、数据划分和预测头，以配对重抽样与 Bradley–Terry 汇总评分。",
+      "results": "结构感知预训练在催化残基任务中表现突出，综合排名向远同源或工程案例仅部分迁移。",
+      "innovation": "统一评测的 14 个模型中，2024 年 12 月之后发布的 6 个在该排行榜中居后。预测头对排名的影响与表征模型选择相当。",
+      "limitations": "综合榜依赖任务权重。作者数据卡显示部分随机划分让同一亲本的不同变体跨集合，应按部署任务选取隔离规则。",
+      "scope": "bioRxiv 官方 v1 摘要、作者仓库和数据卡。",
+      "source": "https://www.biorxiv.org/content/10.64898/2026.11.26.769339v1",
+      "additional_source": "https://github.com/chemcognition-lab/enzymado-benchmark",
+      "application": "采用前先阅读任务数据卡，以同一预测头比较人工特征、序列表示和结构表示，并按亲本及底物分组。",
+      "highlight": "统一评测的 14 个模型中，2024 年 12 月之后发布的 6 个在该排行榜中居后。预测头对排名的影响与表征模型选择相当。",
+      "reading": "综合榜依赖任务权重。作者数据卡显示部分随机划分让同一亲本的不同变体跨集合，应按部署任务选取隔离规则。 采用前先阅读任务数据卡，以同一预测头比较人工特征、序列表示和结构表示，并按亲本及底物分组。",
+      "evidence": {
+        "types": [
+          "计算评测"
+        ],
+        "checked": "摘要已核"
+      }
+    },
+    "source_url": "https://www.biorxiv.org/content/10.64898/2026.11.26.769339v1"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "arXiv:2611.35545",
+    "title": "EnzDecomp 拆分底物易反应性和酶的选择性",
+    "venue": "arXiv · 预印本",
+    "date": "2026-11-26",
+    "cat": "必读",
+    "disp": "六个酶家族的 74 个酶与底物双留出划分中，同酶内底物排序 AP 为 0.436，最接近基线为 0.426。",
+    "dirs": [
+      "选择性与特异性",
+      "酶挖掘",
+      "基准与方法学"
+    ],
+    "meths": [
+      "人工智能模型"
+    ],
+    "detail": "用既有实测反应矩阵和阴性，分别估计底物主效应、酶主效应及配对余项。配对特征包含口袋和反应位点描述。\n\n152 个非随机划分内行 AP 为 0.475。780 个未见异构体案例的总体平衡准确率为 66.3%，其中对映体为 61.6%。\n\n行 AP 与按底物找酶的列 AP 是不同指标。汇总中有其他模型在列或全矩阵排序上更好，论文无本研究新增湿实验。\n\n同条件阴性充足时，可先用行列主效应作基线，再审查升级模型是否改善目标方向。",
+    "review": {
+      "title": "EnzDecomp: Disentangling background reactivity from active-site selectivity in enzyme screens",
+      "content": "用既有实测反应矩阵和阴性，分别估计底物主效应、酶主效应及配对余项。配对特征包含口袋和反应位点描述。",
+      "method": "用既有实测反应矩阵和阴性，分别估计底物主效应、酶主效应及配对余项。配对特征包含口袋和反应位点描述。",
+      "results": "152 个非随机划分内行 AP 为 0.475。780 个未见异构体案例的总体平衡准确率为 66.3%，其中对映体为 61.6%。",
+      "innovation": "六个酶家族的 74 个酶与底物双留出划分中，同酶内底物排序 AP 为 0.436，最接近基线为 0.426。",
+      "limitations": "行 AP 与按底物找酶的列 AP 是不同指标。汇总中有其他模型在列或全矩阵排序上更好，论文无本研究新增湿实验。",
+      "scope": "arXiv v1 正文、方法及表 S2、S8。",
+      "source": "https://arxiv.org/html/2611.35545v1",
+      "application": "同条件阴性充足时，可先用行列主效应作基线，再审查升级模型是否改善目标方向。",
+      "highlight": "六个酶家族的 74 个酶与底物双留出划分中，同酶内底物排序 AP 为 0.436，最接近基线为 0.426。",
+      "reading": "行 AP 与按底物找酶的列 AP 是不同指标。汇总中有其他模型在列或全矩阵排序上更好，论文无本研究新增湿实验。 同条件阴性充足时，可先用行列主效应作基线，再审查升级模型是否改善目标方向。",
+      "evidence": {
+        "types": [
+          "计算评测"
+        ],
+        "checked": "正文/图表已核"
+      }
+    },
+    "source_url": "https://arxiv.org/html/2611.35545v1"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "10.64898/2026.11.26.768777",
+    "title": "联合更新序列表示与贝叶斯优化代理",
+    "venue": "bioRxiv · 预印本",
+    "date": "2026-11-27",
+    "cat": "必读",
+    "disp": "7 个组合酶适应度图谱中，命中前 5% 变体的覆盖率中位相对增幅，对单热编码为 45%，对静态 ESM-C 平均池化为 120%。",
+    "dirs": [
+      "突变设计",
+      "基准与方法学"
+    ],
+    "meths": [
+      "人工智能模型"
+    ],
+    "detail": "联合微调蛋白语言模型和高斯过程，比较突变位点池化与其他表示。在已测图谱上按轮回放选样。\n\n突变位点池化跨图谱表现最一致。45% 与 120% 是相对覆盖率提升。\n\n摘要未给每个任务的绝对覆盖率与轮次明细。回放结果需要等预算复测，未核本研究新增实验。\n\n对已有组合筛选记录，比较简单表示及动态表示的覆盖和每轮成本。",
+    "review": {
+      "title": "Adaptive Representations for Real-World Enzyme Optimization",
+      "content": "联合微调蛋白语言模型和高斯过程，比较突变位点池化与其他表示。在已测图谱上按轮回放选样。",
+      "method": "联合微调蛋白语言模型和高斯过程，比较突变位点池化与其他表示。在已测图谱上按轮回放选样。",
+      "results": "突变位点池化跨图谱表现最一致。45% 与 120% 是相对覆盖率提升。",
+      "innovation": "7 个组合酶适应度图谱中，命中前 5% 变体的覆盖率中位相对增幅，对单热编码为 45%，对静态 ESM-C 平均池化为 120%。",
+      "limitations": "摘要未给每个任务的绝对覆盖率与轮次明细。回放结果需要等预算复测，未核本研究新增实验。",
+      "scope": "bioRxiv 官方 v1 摘要。",
+      "source": "https://www.biorxiv.org/content/10.64898/2026.11.26.768777v1",
+      "application": "对已有组合筛选记录，比较简单表示及动态表示的覆盖和每轮成本。",
+      "highlight": "7 个组合酶适应度图谱中，命中前 5% 变体的覆盖率中位相对增幅，对单热编码为 45%，对静态 ESM-C 平均池化为 120%。",
+      "reading": "摘要未给每个任务的绝对覆盖率与轮次明细。回放结果需要等预算复测，未核本研究新增实验。 对已有组合筛选记录，比较简单表示及动态表示的覆盖和每轮成本。",
+      "evidence": {
+        "types": [
+          "计算评测"
+        ],
+        "checked": "摘要已核"
+      }
+    },
+    "source_url": "https://www.biorxiv.org/content/10.64898/2026.11.26.768777v1"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "10.64898/2026.11.25.769289",
+    "title": "从结构筛选锌酶骨架并实测非天然反应",
+    "venue": "bioRxiv · 预印本",
+    "date": "2026-11-27",
+    "cat": "必读",
+    "disp": "2,660 条候选分成 200 个结构簇。25 个实测样品中 8 个达到 10% 表观产率阈值，含 1 个已知阳性。",
+    "dirs": [
+      "酶挖掘",
+      "高通量筛选",
+      "选择性与特异性"
+    ],
+    "meths": [
+      "实验表征",
+      "人工智能模型"
+    ],
+    "detail": "以金属配位为结构检索条件，来源包含实验结构和预测结构。聚簇后选样测试，再按文献数据的骨架多样性比较小样本模型。\n\n使用较多样的训练集时，在实验测试集的召回更好。摘要未给绝对召回值或逐候选数据。\n\n25 个样品用于衡量所测面板，不能外推 2,660 个候选的全库命中率。表观产率不等于稳态催化效率。\n\n借鉴先分簇再选样，明确阳性对照、实际样品分母及未测状态。",
+    "review": {
+      "title": "Structure-guided discovery of zinc enzymes and prediction of acetophenone reduction activity",
+      "content": "以金属配位为结构检索条件，来源包含实验结构和预测结构。聚簇后选样测试，再按文献数据的骨架多样性比较小样本模型。",
+      "method": "以金属配位为结构检索条件，来源包含实验结构和预测结构。聚簇后选样测试，再按文献数据的骨架多样性比较小样本模型。",
+      "results": "使用较多样的训练集时，在实验测试集的召回更好。摘要未给绝对召回值或逐候选数据。",
+      "innovation": "2,660 条候选分成 200 个结构簇。25 个实测样品中 8 个达到 10% 表观产率阈值，含 1 个已知阳性。",
+      "limitations": "25 个样品用于衡量所测面板，不能外推 2,660 个候选的全库命中率。表观产率不等于稳态催化效率。",
+      "scope": "bioRxiv 官方 v1 摘要。",
+      "source": "https://www.biorxiv.org/content/10.64898/2026.11.25.769289v1",
+      "application": "借鉴先分簇再选样，明确阳性对照、实际样品分母及未测状态。",
+      "highlight": "2,660 条候选分成 200 个结构簇。25 个实测样品中 8 个达到 10% 表观产率阈值，含 1 个已知阳性。",
+      "reading": "25 个样品用于衡量所测面板，不能外推 2,660 个候选的全库命中率。表观产率不等于稳态催化效率。 借鉴先分簇再选样，明确阳性对照、实际样品分母及未测状态。",
+      "evidence": {
+        "types": [
+          "实验实测",
+          "计算评测"
+        ],
+        "checked": "摘要已核"
+      }
+    },
+    "source_url": "https://www.biorxiv.org/content/10.64898/2026.11.25.769289v1"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "10.1016/j.biortech.2026.136341",
+    "title": "PET 水解酶的可溶表达与活性联合优化",
+    "venue": "Bioresource Technology",
+    "date": "2026-11-24",
+    "cat": "必读",
+    "disp": "PET 水解酶组合变体报告可溶表达提高 2.9 倍，补料发酵中可溶酶产量达 5.2 g/L。",
+    "dirs": [
+      "溶解度与表达",
+      "突变设计"
+    ],
+    "meths": [
+      "实验表征",
+      "理性与半理性设计"
+    ],
+    "detail": "作者组合分泌通路、溶解度标签和表面替换，并分别考察表达、降解与热稳定性。\n\n作者报告变体热稳定性维持且 PET 解聚表现改善。粗酶在白、黑纯聚酯织物上的读数分别为 20 小时 98.9% 与 24 小时 82.2%。\n\n摘要未交代所有归一化分母。不同织物和时间不可直接并排解释为内在酶活。\n\n可借鉴将可溶得率、单位酶量活性、热稳定性和粗酶制程分别登记。",
+    "review": {
+      "title": "Multi-strategy engineering boosting soluble expression of PET hydrolase in E. coli",
+      "content": "作者组合分泌通路、溶解度标签和表面替换，并分别考察表达、降解与热稳定性。",
+      "method": "作者组合分泌通路、溶解度标签和表面替换，并分别考察表达、降解与热稳定性。",
+      "results": "作者报告变体热稳定性维持且 PET 解聚表现改善。粗酶在白、黑纯聚酯织物上的读数分别为 20 小时 98.9% 与 24 小时 82.2%。",
+      "innovation": "PET 水解酶组合变体报告可溶表达提高 2.9 倍，补料发酵中可溶酶产量达 5.2 g/L。",
+      "limitations": "摘要未交代所有归一化分母。不同织物和时间不可直接并排解释为内在酶活。",
+      "scope": "PubMed 首次在线题录与出版社摘要。",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/43078160/",
+      "application": "可借鉴将可溶得率、单位酶量活性、热稳定性和粗酶制程分别登记。",
+      "highlight": "PET 水解酶组合变体报告可溶表达提高 2.9 倍，补料发酵中可溶酶产量达 5.2 g/L。",
+      "reading": "摘要未交代所有归一化分母。不同织物和时间不可直接并排解释为内在酶活。 可借鉴将可溶得率、单位酶量活性、热稳定性和粗酶制程分别登记。",
+      "evidence": {
+        "types": [
+          "实验实测"
+        ],
+        "checked": "摘要已核"
+      }
+    },
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43078160/"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "10.1126/sciadv.aej6470",
+    "title": "序列相似性网络挖掘分子内 Stetter 反应酶",
+    "venue": "Science Advances",
+    "date": "2026-11-27",
+    "cat": "可读",
+    "disp": "序列相似性网络找到具天然分子内反应活性的 ThDP 酶，后续变体的部分产物 ee 超过 99%。",
+    "dirs": [
+      "酶挖掘",
+      "选择性与特异性",
+      "突变设计"
+    ],
+    "meths": [
+      "实验表征",
+      "定向进化与筛选"
+    ],
+    "detail": "先从序列簇挖掘底物转化活性，再经理性选位与定向进化改造合成选择性。\n\n作者报告超过 0.5 g 的制备案例，保持立体选择性。摘要未列初始筛酶的分母与跨底物稳态动力学。\n\n合成终点和 ee 的改善属于选定底物与过程。\n\n借鉴将天然酶发现的真阳性和后续变体的改良分别归因。",
+    "review": {
+      "title": "SSN-guided enzyme mining for an intramolecular Stetter reaction: Access to chiral tertiary α-alkyl cyclopentanones",
+      "content": "先从序列簇挖掘底物转化活性，再经理性选位与定向进化改造合成选择性。",
+      "method": "先从序列簇挖掘底物转化活性，再经理性选位与定向进化改造合成选择性。",
+      "results": "作者报告超过 0.5 g 的制备案例，保持立体选择性。摘要未列初始筛酶的分母与跨底物稳态动力学。",
+      "innovation": "序列相似性网络找到具天然分子内反应活性的 ThDP 酶，后续变体的部分产物 ee 超过 99%。",
+      "limitations": "合成终点和 ee 的改善属于选定底物与过程。",
+      "scope": "Science Advances 出版社注册摘要、PubMed 题录和摘要。",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/43102917/",
+      "application": "借鉴将天然酶发现的真阳性和后续变体的改良分别归因。",
+      "highlight": "序列相似性网络找到具天然分子内反应活性的 ThDP 酶，后续变体的部分产物 ee 超过 99%。",
+      "reading": "合成终点和 ee 的改善属于选定底物与过程。 借鉴将天然酶发现的真阳性和后续变体的改良分别归因。",
+      "evidence": {
+        "types": [
+          "实验实测"
+        ],
+        "checked": "摘要已核"
+      }
+    },
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43102917/"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "10.64898/2026.11.29.769881",
+    "title": "连接与水解分流中的底物响应门控",
+    "venue": "bioRxiv · 预印本",
+    "date": "2026-11-29",
+    "cat": "可读",
+    "disp": "一个变体的分子间连接／水解比约提高 59 倍，主要贡献来自水解受抑。",
+    "dirs": [
+      "选择性与特异性",
+      "催化机理与量子力学/分子力学"
+    ],
+    "meths": [
+      "实验表征",
+      "物理模拟"
+    ],
+    "detail": "用序列分类与筛选定位可改变反应分流的变体，比较晶体结构与酰基中间体的分子动力学。\n\n作者提出亲核底物相关的氧阴离子穴占据差异，响应方向随酶背景变化。\n\n比值提高可由分母下降造成。晶体及模拟支持机理假设，但摘要未给足以建立唯一因果的定量证据。\n\n用于提醒较弱旁反应和目标反应的绝对速率必须分别测量。",
+    "review": {
+      "title": "A Substrate-Responsive Catalytic Gate for Peptide Ligation",
+      "content": "用序列分类与筛选定位可改变反应分流的变体，比较晶体结构与酰基中间体的分子动力学。",
+      "method": "用序列分类与筛选定位可改变反应分流的变体，比较晶体结构与酰基中间体的分子动力学。",
+      "results": "作者提出亲核底物相关的氧阴离子穴占据差异，响应方向随酶背景变化。",
+      "innovation": "一个变体的分子间连接／水解比约提高 59 倍，主要贡献来自水解受抑。",
+      "limitations": "比值提高可由分母下降造成。晶体及模拟支持机理假设，但摘要未给足以建立唯一因果的定量证据。",
+      "scope": "bioRxiv 官方 v1 摘要。",
+      "source": "https://www.biorxiv.org/content/10.64898/2026.11.29.769881v1",
+      "application": "用于提醒较弱旁反应和目标反应的绝对速率必须分别测量。",
+      "highlight": "一个变体的分子间连接／水解比约提高 59 倍，主要贡献来自水解受抑。",
+      "reading": "比值提高可由分母下降造成。晶体及模拟支持机理假设，但摘要未给足以建立唯一因果的定量证据。 用于提醒较弱旁反应和目标反应的绝对速率必须分别测量。",
+      "evidence": {
+        "types": [
+          "实验实测",
+          "机理计算"
+        ],
+        "checked": "摘要已核"
+      }
+    },
+    "source_url": "https://www.biorxiv.org/content/10.64898/2026.11.29.769881v1"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "10.1038/s41586-026-11304-x",
+    "title": "酶促活性聚合调控天然多糖分子量",
+    "venue": "Nature",
+    "date": "2026-11-25",
+    "cat": "可读",
+    "disp": "论文报告酶促聚合可制得最高约 660 kg/mol 的多糖，并在适用样品达到低于 1.05 的分散度。",
+    "dirs": [
+      "通路组装与产量",
+      "选择性与特异性"
+    ],
+    "meths": [
+      "实验表征"
+    ],
+    "detail": "作者用机理实验和计算将引发剂的弱结合、活性与休眠状态交换和链长分布联系起来。\n\n正文图 1 比较引发剂亲和力与早期低聚物分布，另报告分子量表征数据。\n\n最高分子量与最低分散度是报道范围，逐产品比较时应核对具体样品、方法与分布。\n\n适用于多糖过程设计参考，与小分子 UGT 受体筛选的终点分开。",
+    "review": {
+      "title": "Enzymatic living polymerization for polysaccharide synthesis",
+      "content": "作者用机理实验和计算将引发剂的弱结合、活性与休眠状态交换和链长分布联系起来。",
+      "method": "作者用机理实验和计算将引发剂的弱结合、活性与休眠状态交换和链长分布联系起来。",
+      "results": "正文图 1 比较引发剂亲和力与早期低聚物分布，另报告分子量表征数据。",
+      "innovation": "论文报告酶促聚合可制得最高约 660 kg/mol 的多糖，并在适用样品达到低于 1.05 的分散度。",
+      "limitations": "最高分子量与最低分散度是报道范围，逐产品比较时应核对具体样品、方法与分布。",
+      "scope": "Nature 出版社正文和图 1。",
+      "source": "https://www.nature.com/articles/s41586-026-11304-x",
+      "additional_source": "https://doi.org/10.6084/m9.figshare.34394421",
+      "application": "适用于多糖过程设计参考，与小分子 UGT 受体筛选的终点分开。",
+      "highlight": "论文报告酶促聚合可制得最高约 660 kg/mol 的多糖，并在适用样品达到低于 1.05 的分散度。",
+      "reading": "最高分子量与最低分散度是报道范围，逐产品比较时应核对具体样品、方法与分布。 适用于多糖过程设计参考，与小分子 UGT 受体筛选的终点分开。",
+      "evidence": {
+        "types": [
+          "实验实测"
+        ],
+        "checked": "正文/图表已核"
+      }
+    },
+    "source_url": "https://www.nature.com/articles/s41586-026-11304-x"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "10.1093/bib/bbag635",
+    "title": "OMIX 联合预测多种代谢干预",
+    "venue": "Briefings in Bioinformatics",
+    "date": "2026-11-25",
+    "cat": "可读",
+    "disp": "OMIX 在大肠杆菌模型上为 3 个产物计算了由反应删除与通量上下调组成的策略。",
+    "dirs": [
+      "通路组装与产量",
+      "基准与方法学"
+    ],
+    "meths": [
+      "数据库与工具"
+    ],
+    "detail": "在一个优化框架下组合不同干预方式，无需预先指定参考通量，并使用定制求解方法。\n\n作者在三个产物案例报告预测改进与数值稳健性。当前核查是模型结果，未核对应菌株验证。\n\n从通量操作到基因或调控实现仍需独立映射，特别是在有同工酶或多复合反应时。\n\n可与上一期酶约束和蛋白分配模型互补，先比较相同约束下的可行解。",
+    "review": {
+      "title": "OMIX: predicting optimal metabolic interventions with mixed modes for enhanced microbial production",
+      "content": "在一个优化框架下组合不同干预方式，无需预先指定参考通量，并使用定制求解方法。",
+      "method": "在一个优化框架下组合不同干预方式，无需预先指定参考通量，并使用定制求解方法。",
+      "results": "作者在三个产物案例报告预测改进与数值稳健性。当前核查是模型结果，未核对应菌株验证。",
+      "innovation": "OMIX 在大肠杆菌模型上为 3 个产物计算了由反应删除与通量上下调组成的策略。",
+      "limitations": "从通量操作到基因或调控实现仍需独立映射，特别是在有同工酶或多复合反应时。",
+      "scope": "Briefings in Bioinformatics 期刊在线日期与出版社注册摘要。",
+      "source": "https://academic.oup.com/bib/article/27/6/bbag635/9122870",
+      "application": "可与上一期酶约束和蛋白分配模型互补，先比较相同约束下的可行解。",
+      "highlight": "OMIX 在大肠杆菌模型上为 3 个产物计算了由反应删除与通量上下调组成的策略。",
+      "reading": "从通量操作到基因或调控实现仍需独立映射，特别是在有同工酶或多复合反应时。 可与上一期酶约束和蛋白分配模型互补，先比较相同约束下的可行解。",
+      "evidence": {
+        "types": [
+          "计算评测"
+        ],
+        "checked": "摘要已核"
+      }
+    },
+    "source_url": "https://academic.oup.com/bib/article/27/6/bbag635/9122870"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "10.64898/2026.11.25.769162",
+    "title": "用多表型约束评测生成式动力学参数",
+    "venue": "bioRxiv · 预印本",
+    "date": "2026-11-27",
+    "cat": "可读",
+    "disp": "九种表型联合重现的任务中，连续条件相对随机抽样富集 33–117 倍，离散条件为 1.3–15 倍。",
+    "dirs": [
+      "通路组装与产量",
+      "酶动力学参数预测",
+      "基准与方法学"
+    ],
+    "meths": [
+      "人工智能模型"
+    ],
+    "detail": "在可行的大肠杆菌模型参数上等容量比较 VAE、Wasserstein GAN 和 RealNVP。用动态稳定性与已有实验表型评估。\n\n富集倍数衡量生成参数组合通过模型判据的相对频率，并随模型和条件形式变化。\n\n参数可辨识性、绝对命中比例和用于留出验证的条件需要看正文。\n\n比较后续模型时保留落地表型和参数不确定性，避免将参数点估计视为体外测量。",
+    "review": {
+      "title": "A Benchmark for Generative Modeling of High-Dimensional Enzyme Kinetic Parameters of Metabolic Networks",
+      "content": "在可行的大肠杆菌模型参数上等容量比较 VAE、Wasserstein GAN 和 RealNVP。用动态稳定性与已有实验表型评估。",
+      "method": "在可行的大肠杆菌模型参数上等容量比较 VAE、Wasserstein GAN 和 RealNVP。用动态稳定性与已有实验表型评估。",
+      "results": "富集倍数衡量生成参数组合通过模型判据的相对频率，并随模型和条件形式变化。",
+      "innovation": "九种表型联合重现的任务中，连续条件相对随机抽样富集 33–117 倍，离散条件为 1.3–15 倍。",
+      "limitations": "参数可辨识性、绝对命中比例和用于留出验证的条件需要看正文。",
+      "scope": "bioRxiv 官方 v1 摘要。",
+      "source": "https://www.biorxiv.org/content/10.64898/2026.11.25.769162v1",
+      "application": "比较后续模型时保留落地表型和参数不确定性，避免将参数点估计视为体外测量。",
+      "highlight": "九种表型联合重现的任务中，连续条件相对随机抽样富集 33–117 倍，离散条件为 1.3–15 倍。",
+      "reading": "参数可辨识性、绝对命中比例和用于留出验证的条件需要看正文。 比较后续模型时保留落地表型和参数不确定性，避免将参数点估计视为体外测量。",
+      "evidence": {
+        "types": [
+          "计算评测"
+        ],
+        "checked": "摘要已核"
+      }
+    },
+    "source_url": "https://www.biorxiv.org/content/10.64898/2026.11.25.769162v1"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "10.64898/2026.11.23.768537",
+    "title": "酶约束模型指导酵母酪醇生产",
+    "venue": "bioRxiv · 预印本",
+    "date": "2026-11-25",
+    "cat": "可读",
+    "disp": "用 ecFactory 优先选择代谢干预后，酵母终株在 0.5 L 反应器的酪醇滴度为 876.91 ± 20.37 mg/L。",
+    "dirs": [
+      "通路组装与产量"
+    ],
+    "meths": [
+      "数据库与工具",
+      "实验表征"
+    ],
+    "detail": "作者以酶约束全基因组模型提出候选基因靶点，随后在以葡萄糖为主的体系验证。\n\n摘要记录终株滴度和反应器规模，未给全部模型预测靶点的逐项命中率、对照滴度或碳收率。\n\n酵母酪醇过程不能直接移植至大肠杆菌吲哚或靛蓝。\n\n可用于设计芳香族通路的模型到菌株对照框架。",
+    "review": {
+      "title": "Designing a Saccharomyces cerevisiae Cell Factory for the Overaccumulation of Tyrosol using Rational Design and Genome-Scale Metabolic Modeling Approaches",
+      "content": "作者以酶约束全基因组模型提出候选基因靶点，随后在以葡萄糖为主的体系验证。",
+      "method": "作者以酶约束全基因组模型提出候选基因靶点，随后在以葡萄糖为主的体系验证。",
+      "results": "摘要记录终株滴度和反应器规模，未给全部模型预测靶点的逐项命中率、对照滴度或碳收率。",
+      "innovation": "用 ecFactory 优先选择代谢干预后，酵母终株在 0.5 L 反应器的酪醇滴度为 876.91 ± 20.37 mg/L。",
+      "limitations": "酵母酪醇过程不能直接移植至大肠杆菌吲哚或靛蓝。",
+      "scope": "bioRxiv 官方 v1 摘要。",
+      "source": "https://www.biorxiv.org/content/10.64898/2026.11.23.768537v1",
+      "application": "可用于设计芳香族通路的模型到菌株对照框架。",
+      "highlight": "用 ecFactory 优先选择代谢干预后，酵母终株在 0.5 L 反应器的酪醇滴度为 876.91 ± 20.37 mg/L。",
+      "reading": "酵母酪醇过程不能直接移植至大肠杆菌吲哚或靛蓝。 可用于设计芳香族通路的模型到菌株对照框架。",
+      "evidence": {
+        "types": [
+          "计算评测",
+          "全细胞实测"
+        ],
+        "checked": "摘要已核"
+      }
+    },
+    "source_url": "https://www.biorxiv.org/content/10.64898/2026.11.23.768537v1"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "10.1016/j.jmgm.2026.109667",
+    "title": "用分子动力学回顾人工金属酶活性变化",
+    "venue": "Journal of Molecular Graphics and Modelling",
+    "date": "2026-11-26",
+    "cat": "可读",
+    "disp": "作者把既有变体的活性改善解释为底物结合更稳与产物释放更有利的共同效应。",
+    "dirs": [
+      "催化机理与量子力学/分子力学",
+      "结构与构象"
+    ],
+    "meths": [
+      "物理模拟"
+    ],
+    "detail": "对已有进化变体开展分子动力学与能量分析，比较局部相互作用网络。\n\n摘要描述相对变化与解释，未给可独立比较的反应能垒或释放实验。\n\n模拟可生成结合与释放的备选机制，因果需其他独立读数。\n\n优先比较能够分别约束结合、构象和产物释放的现成证据。",
+    "review": {
+      "title": "Molecular dynamics investigation of directed-evolution-derived Cp*Rh(III)-linked artificial metalloenzymes: Structural, energetic, and dynamic origins of activity changes",
+      "content": "对已有进化变体开展分子动力学与能量分析，比较局部相互作用网络。",
+      "method": "对已有进化变体开展分子动力学与能量分析，比较局部相互作用网络。",
+      "results": "摘要描述相对变化与解释，未给可独立比较的反应能垒或释放实验。",
+      "innovation": "作者把既有变体的活性改善解释为底物结合更稳与产物释放更有利的共同效应。",
+      "limitations": "模拟可生成结合与释放的备选机制，因果需其他独立读数。",
+      "scope": "PubMed 首次在线题录和出版社摘要。",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/43103226/",
+      "application": "优先比较能够分别约束结合、构象和产物释放的现成证据。",
+      "highlight": "作者把既有变体的活性改善解释为底物结合更稳与产物释放更有利的共同效应。",
+      "reading": "模拟可生成结合与释放的备选机制，因果需其他独立读数。 优先比较能够分别约束结合、构象和产物释放的现成证据。",
+      "evidence": {
+        "types": [
+          "机理计算"
+        ],
+        "checked": "摘要已核"
+      }
+    },
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43103226/"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "10.1021/acs.jafc.6c11192",
+    "title": "桔梗 UGT 的 3-O 糖基化选择性与动力学",
+    "venue": "Journal of Agricultural and Food Chemistry",
+    "date": "2026-11-12",
+    "cat": "可读",
+    "disp": "桔梗 UGT 优选变体对槲皮素的 kcat/Km 从 535.20 升至 686.21 L·mol⁻¹·s⁻¹。",
+    "dirs": [
+      "选择性与特异性",
+      "突变设计",
+      "活性与动力学"
+    ],
+    "meths": [
+      "实验表征",
+      "理性与半理性设计"
+    ],
+    "detail": "组织代谢物、转录组与 UGT 筛选后开展供受体谱和突变实验，考察黄酮 3-O 位点。\n\n六种供体中偏好 UDP-葡萄糖，UDP-木糖仅弱转化。效率升高主要来自表观 Km 降低。\n\n供受体与测定条件限定适用范围。对接和 MM/PBSA 的解释需与酶学证据分开。\n\n补入大库的相关底物与位点阳性对照，附带低反应类别。",
+    "review": {
+      "title": "Functional Characterization and Structure-Guided Mutational Analysis of PgUGT71B20, a Flavonoid Glycosyltransferase from Platycodon grandiflorus",
+      "content": "组织代谢物、转录组与 UGT 筛选后开展供受体谱和突变实验，考察黄酮 3-O 位点。",
+      "method": "组织代谢物、转录组与 UGT 筛选后开展供受体谱和突变实验，考察黄酮 3-O 位点。",
+      "results": "六种供体中偏好 UDP-葡萄糖，UDP-木糖仅弱转化。效率升高主要来自表观 Km 降低。",
+      "innovation": "桔梗 UGT 优选变体对槲皮素的 kcat/Km 从 535.20 升至 686.21 L·mol⁻¹·s⁻¹。",
+      "limitations": "供受体与测定条件限定适用范围。对接和 MM/PBSA 的解释需与酶学证据分开。",
+      "scope": "ACS 注册摘要和 11-12 在线元数据，11-25 为卷期。",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/43082082/",
+      "application": "补入大库的相关底物与位点阳性对照，附带低反应类别。",
+      "highlight": "桔梗 UGT 优选变体对槲皮素的 kcat/Km 从 535.20 升至 686.21 L·mol⁻¹·s⁻¹。",
+      "reading": "供受体与测定条件限定适用范围。对接和 MM/PBSA 的解释需与酶学证据分开。 补入大库的相关底物与位点阳性对照，附带低反应类别。",
+      "evidence": {
+        "types": [
+          "实验实测"
+        ],
+        "checked": "摘要已核"
+      }
+    },
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43082082/"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "10.1016/j.enzmictec.2026.111003",
+    "title": "蔗糖磷酸化酶对杨梅素的区域选择性糖基化",
+    "venue": "Enzyme and Microbial Technology",
+    "date": "2026-11-17",
+    "cat": "可读",
+    "disp": "候选变体的催化效率为野生型的 4.1 倍，优化工艺下杨梅素 4′-O-α-D-葡萄糖苷的报告转化率为 92.3%。",
+    "dirs": [
+      "选择性与特异性",
+      "突变设计"
+    ],
+    "meths": [
+      "实验表征",
+      "理性与半理性设计"
+    ],
+    "detail": "作者比较黄酮受体并按结构提出位点，实测突变体并表征产物的糖基化位点。\n\n4.1 倍为酶学效率比，92.3% 为优化条件下的终点转化。\n\n蔗糖磷酸化酶的供体体系与 UGT 不同，底物位点偏好也需要逐酶分开。\n\n用于保留同类黄酮不同位点产物的对照思路。",
+    "review": {
+      "title": "Engineering of sucrose phosphorylase for regioselective synthesis of myricetin glycosides: Substrate recognition and catalytic mechanism",
+      "content": "作者比较黄酮受体并按结构提出位点，实测突变体并表征产物的糖基化位点。",
+      "method": "作者比较黄酮受体并按结构提出位点，实测突变体并表征产物的糖基化位点。",
+      "results": "4.1 倍为酶学效率比，92.3% 为优化条件下的终点转化。",
+      "innovation": "候选变体的催化效率为野生型的 4.1 倍，优化工艺下杨梅素 4′-O-α-D-葡萄糖苷的报告转化率为 92.3%。",
+      "limitations": "蔗糖磷酸化酶的供体体系与 UGT 不同，底物位点偏好也需要逐酶分开。",
+      "scope": "PubMed 11-17 在线记录与出版社摘要。",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/43056993/",
+      "application": "用于保留同类黄酮不同位点产物的对照思路。",
+      "highlight": "候选变体的催化效率为野生型的 4.1 倍，优化工艺下杨梅素 4′-O-α-D-葡萄糖苷的报告转化率为 92.3%。",
+      "reading": "蔗糖磷酸化酶的供体体系与 UGT 不同，底物位点偏好也需要逐酶分开。 用于保留同类黄酮不同位点产物的对照思路。",
+      "evidence": {
+        "types": [
+          "实验实测"
+        ],
+        "checked": "摘要已核"
+      }
+    },
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/43056993/"
+  },
+  {
+    "week": "2026-11-30",
+    "id": "10.1093/nar/gkag1069",
+    "title": "OrganiZymeDB 汇总酶的有机溶剂耐受实测",
+    "venue": "Nucleic Acids Research",
+    "date": "2026-11-05",
+    "cat": "可读",
+    "disp": "数据库整理 646 篇文献中的 28,121 次测量，覆盖 704 种不同蛋白。",
+    "dirs": [
+      "热稳定性",
+      "基准与方法学"
+    ],
+    "meths": [
+      "数据库与工具"
+    ],
+    "detail": "人工整理酶活或稳定性、溶剂体积分数、混合体系、pH、温度、底物与生产方式等字段。\n\n28,121 是测量记录数。一个酶、论文或实验条件可对应多条记录。\n\n溶剂耐受、热稳定与可溶表达终点需分开，机器学习划分要控制重复论文、蛋白和测量条件。\n\n加入有机介质酶学数据的取证工具箱。",
+    "review": {
+      "title": "OrganiZymeDB: a comprehensive database of enzyme stability and function in the presence of organic solvents",
+      "content": "人工整理酶活或稳定性、溶剂体积分数、混合体系、pH、温度、底物与生产方式等字段。",
+      "method": "人工整理酶活或稳定性、溶剂体积分数、混合体系、pH、温度、底物与生产方式等字段。",
+      "results": "28,121 是测量记录数。一个酶、论文或实验条件可对应多条记录。",
+      "innovation": "数据库整理 646 篇文献中的 28,121 次测量，覆盖 704 种不同蛋白。",
+      "limitations": "溶剂耐受、热稳定与可溶表达终点需分开，机器学习划分要控制重复论文、蛋白和测量条件。",
+      "scope": "期刊在线元数据与出版社注册摘要。",
+      "source": "https://doi.org/10.1093/nar/gkag1069",
+      "additional_source": "https://organizymedb.org/",
+      "application": "加入有机介质酶学数据的取证工具箱。",
+      "highlight": "数据库整理 646 篇文献中的 28,121 次测量，覆盖 704 种不同蛋白。",
+      "reading": "溶剂耐受、热稳定与可溶表达终点需分开，机器学习划分要控制重复论文、蛋白和测量条件。 加入有机介质酶学数据的取证工具箱。",
+      "evidence": {
+        "types": [
+          "数据库/工具"
+        ],
+        "checked": "摘要已核"
+      }
+    },
+    "source_url": "https://doi.org/10.1093/nar/gkag1069"
   }
 ]</script>
 <script>
-var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"reports/weekly_2026-10-05.html","2026-10-12":"reports/weekly_2026-10-12.html","2026-10-19":"reports/weekly_2026-10-19.html","2026-10-26":"reports/weekly_2026-10-26.html","2026-11-02":"reports/weekly_2026-11-02.html","2026-11-09":"reports/weekly_2026-11-09.html","2026-11-12":"reports/weekly_2026-11-12.html","2026-11-17":"reports/weekly_2026-11-17.html","2026-11-24":"reports/weekly_2026-11-24.html"};
+var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"reports/weekly_2026-10-05.html","2026-10-12":"reports/weekly_2026-10-12.html","2026-10-19":"reports/weekly_2026-10-19.html","2026-10-26":"reports/weekly_2026-10-26.html","2026-11-02":"reports/weekly_2026-11-02.html","2026-11-09":"reports/weekly_2026-11-09.html","2026-11-12":"reports/weekly_2026-11-12.html","2026-11-17":"reports/weekly_2026-11-17.html","2026-11-24":"reports/weekly_2026-11-24.html","2026-11-30":"reports/weekly_2026-11-30.html"};
 (function () {
   var DATA = JSON.parse(document.getElementById('radar-data').textContent);
   var CAT_ORDER = ['必读', '可读', '观察', '历史补课', '其他', '忽略'];

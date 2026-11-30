@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>weekly_2026-11-30 · 酶科研雷达</title>
+<style>
+
+  :root {
+    --text-1: #1a1a1a; --text-2: #4d4d4d; --text-3: #7a7a7a; --text-4: #a8a8a8;
+    --border: #e4e4e4; --surface: #fff; --surface-mute: #f5f5f5;
+    --accent: #2563eb; --positive: #16a34a; --warning: #b45309; --purple: #7c3aed;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text-1: #e8e8e8; --text-2: #b5b5b5; --text-3: #8a8a8a; --text-4: #606060;
+      --border: #333; --surface: #161616; --surface-mute: #1f1f1f;
+      --accent: #6ea8fe; --positive: #4ade80; --warning: #fbbf24; --purple: #a78bfa;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--surface); color: var(--text-1);
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 16px; line-height: 1.7;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 80px; }
+  .back { font-size: 13px; color: var(--text-3); text-decoration: none; }
+  .back:hover { color: var(--text-1); }
+  .doc h1 { font-size: 21px; font-weight: 500; line-height: 1.4; margin: 18px 0 6px; }
+  .doc h2 { font-size: 17.5px; font-weight: 500; margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .doc h3 { font-size: 15.5px; font-weight: 500; margin: 24px 0 8px; }
+  .doc p { margin: 10px 0; }
+  .doc a { color: var(--accent); text-decoration: none; }
+  .doc a:hover { text-decoration: underline; }
+  .doc table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 12px 0; display: block; overflow-x: auto; }
+  .doc th, .doc td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+  .doc th { background: var(--surface-mute); font-weight: 500; }
+  .doc code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12.5px; background: var(--surface-mute); padding: 1px 6px; border-radius: 4px; }
+  .doc ul, .doc ol { padding-left: 22px; }
+  .doc li { margin: 6px 0; }
+  .doc hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  .doc blockquote { margin: 12px 0; padding-left: 14px; border-left: 3px solid var(--border); color: var(--text-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 返回文献档案馆</a>
+  <div class="doc"><h1>Weekly Research Intelligence · 酶科研雷达</h1>
+<p>本周窗口为 <strong>2026-11-24 至 2026-11-30</strong>（日本时间），月内补检窗口为 <strong>2026-11-01 至 2026-11-30</strong>。检索截至 11 月 30 日傍晚日本时间。本期新增 15 条，含 12 条本周首次公开记录和 3 条月内补检。11 月 24 日是相邻周报的重叠日，已按历史标识去重。</p>
+<h2>1. 本周最重要的 5 个进展</h2>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>领域</th>
+<th>核心发现</th>
+<th>对当前研究价值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Enzymado</td>
+<td>酶模型统一评测</td>
+<td>统一对比 14 个蛋白语言模型。预测头的影响可与表示选择相当，榜单仅部分迁移到远同源与工程任务</td>
+<td>优先选择任务相符的对照和割集。<a href="https://www.biorxiv.org/content/10.64898/2026.11.26.769339v1">预印本</a></td>
+</tr>
+<tr>
+<td>EnzDecomp</td>
+<td>底物选择性</td>
+<td>74 个酶与底物双留出划分中，同酶底物排序 AP 为 0.436，最近基线为 0.426</td>
+<td>把酶能反应、能接受哪个底物、优先选哪条酶分开评价。<a href="https://arxiv.org/html/2611.35545v1">正文</a></td>
+</tr>
+<tr>
+<td>锌酶骨架挖掘</td>
+<td>结构搜索与实测</td>
+<td>从 2,660 序列形成 200 簇，25 个实测样品有 8 个达 10% 表观产率阈值，其中含已知阳性</td>
+<td>建立同一反应下的结构簇选样、阳性和失败记录。<a href="https://www.biorxiv.org/content/10.64898/2026.11.25.769289v1">预印本</a></td>
+</tr>
+<tr>
+<td>动态序列表示</td>
+<td>突变选样</td>
+<td>7 个组合适应度景观中，前 5% 变体覆盖率中位相对增幅为 45% 和 120%，分别对单热编码和静态 ESM-C 平均池化</td>
+<td>对已有多轮记录做等预算回放，检验动态表示是否值得增加算力。<a href="https://www.biorxiv.org/content/10.64898/2026.11.26.768777v1">预印本</a></td>
+</tr>
+<tr>
+<td>PET 水解酶表达</td>
+<td>蛋白表达</td>
+<td>组合变体可溶表达提高 2.9 倍，补料发酵报告可溶酶 5.2 g/L</td>
+<td>对齐可溶蛋白量、单位酶量活性与工艺读数。<a href="https://pubmed.ncbi.nlm.nih.gov/43078160/">论文摘要</a></td>
+</tr>
+</tbody></table>
+<h2>2. AI 与酶工程</h2>
+<h3>酶动力学参数预测与测评</h3>
+<h3>Enzymado：14 个蛋白语言模型的酶任务对照</h3>
+<p><strong>2026-11-28 · bioRxiv · 预印本 · 必读。</strong> <em>Enzymado: Are Protein Language Models Getting Better at Enzyme Tasks?</em>。bioRxiv 官方 v1 摘要、作者仓库和数据卡。</p>
+<p>整理动力学、突变效应、功能、结合、溶解度和催化残基任务，统一清洗、数据划分和预测头，以配对重抽样与 Bradley–Terry 汇总评分。结构感知预训练在催化残基任务中表现突出，综合排名向远同源或工程案例仅部分迁移。综合榜依赖任务权重。作者数据卡显示部分随机划分让同一亲本的不同变体跨集合，应按部署任务选取隔离规则。</p>
+<p>采用前先阅读任务数据卡，以同一预测头比较人工特征、序列表示和结构表示，并按亲本及底物分组。 <a href="https://www.biorxiv.org/content/10.64898/2026.11.26.769339v1">原文</a> <a href="https://github.com/chemcognition-lab/enzymado-benchmark">作者资源</a></p>
+<p>本期未核到足以直接替换现有绝对动力学路线的新模型。Enzymado 的 Km 数据卡保留酶序列和底物，重点可用于对照口径。野生型到突变体的变化、Km 绝对值与催化位点任务应分别评价。<a href="https://github.com/chemcognition-lab/enzymado-benchmark/blob/main/docs/data_cards/km.md">Km 数据卡</a></p>
+<h3>酶挖掘、底物选择性与高通量筛选</h3>
+<h3>EnzDecomp 拆分底物易反应性和酶的选择性</h3>
+<p><strong>2026-11-26 · arXiv · 预印本 · 必读。</strong> <em>EnzDecomp: Disentangling background reactivity from active-site selectivity in enzyme screens</em>。arXiv v1 正文、方法及表 S2、S8。</p>
+<p>用既有实测反应矩阵和阴性，分别估计底物主效应、酶主效应及配对余项。配对特征包含口袋和反应位点描述。152 个非随机划分内行 AP 为 0.475。780 个未见异构体案例的总体平衡准确率为 66.3%，其中对映体为 61.6%。行 AP 与按底物找酶的列 AP 是不同指标。汇总中有其他模型在列或全矩阵排序上更好，论文无本研究新增湿实验。</p>
+<p>同条件阴性充足时，可先用行列主效应作基线，再审查升级模型是否改善目标方向。 <a href="https://arxiv.org/html/2611.35545v1">原文</a></p>
+<h3>从结构筛选锌酶骨架并实测非天然反应</h3>
+<p><strong>2026-11-27 · bioRxiv · 预印本 · 必读。</strong> <em>Structure-guided discovery of zinc enzymes and prediction of acetophenone reduction activity</em>。bioRxiv 官方 v1 摘要。</p>
+<p>以金属配位为结构检索条件，来源包含实验结构和预测结构。聚簇后选样测试，再按文献数据的骨架多样性比较小样本模型。使用较多样的训练集时，在实验测试集的召回更好。摘要未给绝对召回值或逐候选数据。25 个样品用于衡量所测面板，不能外推 2,660 个候选的全库命中率。表观产率不等于稳态催化效率。</p>
+<p>借鉴先分簇再选样，明确阳性对照、实际样品分母及未测状态。 <a href="https://www.biorxiv.org/content/10.64898/2026.11.25.769289v1">原文</a></p>
+<h3>序列相似性网络挖掘分子内 Stetter 反应酶</h3>
+<p><strong>2026-11-27 · Science Advances · 可读。</strong> <em>SSN-guided enzyme mining for an intramolecular Stetter reaction: Access to chiral tertiary α-alkyl cyclopentanones</em>。Science Advances 出版社注册摘要、PubMed 题录和摘要。</p>
+<p>先从序列簇挖掘底物转化活性，再经理性选位与定向进化改造合成选择性。作者报告超过 0.5 g 的制备案例，保持立体选择性。摘要未列初始筛酶的分母与跨底物稳态动力学。合成终点和 ee 的改善属于选定底物与过程。</p>
+<p>借鉴将天然酶发现的真阳性和后续变体的改良分别归因。 <a href="https://pubmed.ncbi.nlm.nih.gov/43102917/">原文</a></p>
+<p>高通量模块以可追溯的酶–底物矩阵和实际测试分母为重点。锌酶研究的 25 个样品提供实测例子，尚未核实独立的超高通量、基因型与表型连接或每轮成本数据。</p>
+<h3>突变选样与生成式设计</h3>
+<h3>联合更新序列表示与贝叶斯优化代理</h3>
+<p><strong>2026-11-27 · bioRxiv · 预印本 · 必读。</strong> <em>Adaptive Representations for Real-World Enzyme Optimization</em>。bioRxiv 官方 v1 摘要。</p>
+<p>联合微调蛋白语言模型和高斯过程，比较突变位点池化与其他表示。在已测图谱上按轮回放选样。突变位点池化跨图谱表现最一致。45% 与 120% 是相对覆盖率提升。摘要未给每个任务的绝对覆盖率与轮次明细。回放结果需要等预算复测，未核本研究新增实验。</p>
+<p>对已有组合筛选记录，比较简单表示及动态表示的覆盖和每轮成本。 <a href="https://www.biorxiv.org/content/10.64898/2026.11.26.768777v1">原文</a></p>
+<p><strong>ProDiT 版本沿革。</strong> 期刊版 11 月 27 日发表，模型已于 2025 年 9 月 4 日公开。保留为期刊版线索，暂未确认本期有可另计的实测催化增量。<a href="https://doi.org/10.1038/s42256-026-01329-2">期刊版</a> <a href="https://www.biorxiv.org/content/10.1101/2025.09.03.672144v1">早期预印本</a></p>
+<h2>3. 酶催化机理与 QM/MM</h2>
+<h3>连接与水解分流中的底物响应门控</h3>
+<p><strong>2026-11-29 · bioRxiv · 预印本 · 可读。</strong> <em>A Substrate-Responsive Catalytic Gate for Peptide Ligation</em>。bioRxiv 官方 v1 摘要。</p>
+<p>用序列分类与筛选定位可改变反应分流的变体，比较晶体结构与酰基中间体的分子动力学。作者提出亲核底物相关的氧阴离子穴占据差异，响应方向随酶背景变化。比值提高可由分母下降造成。晶体及模拟支持机理假设，但摘要未给足以建立唯一因果的定量证据。</p>
+<p>用于提醒较弱旁反应和目标反应的绝对速率必须分别测量。 <a href="https://www.biorxiv.org/content/10.64898/2026.11.29.769881v1">原文</a></p>
+<h3>用分子动力学回顾人工金属酶活性变化</h3>
+<p><strong>2026-11-26 · Journal of Molecular Graphics and Modelling · 可读。</strong> <em>Molecular dynamics investigation of directed-evolution-derived Cp</em>Rh(III)-linked artificial metalloenzymes: Structural, energetic, and dynamic origins of activity changes*。PubMed 首次在线题录和出版社摘要。</p>
+<p>对已有进化变体开展分子动力学与能量分析，比较局部相互作用网络。摘要描述相对变化与解释，未给可独立比较的反应能垒或释放实验。模拟可生成结合与释放的备选机制，因果需其他独立读数。</p>
+<p>优先比较能够分别约束结合、构象和产物释放的现成证据。 <a href="https://pubmed.ncbi.nlm.nih.gov/43103226/">原文</a></p>
+<p>本期的两项机理案例分别支持「连接／水解分流」和「结合／释放」的备选解释。当前检索中未核到应替换 ChemShell + ORCA 或现有自由能计算流程的新正式发行和通用基准。</p>
+<h2>4. 蛋白结构与酶–底物复合物预测</h2>
+<p>本期将 EnzDecomp 的口袋特征结果作为功能对照，不能单靠复合物相似度判读活性。arXiv 的 TriHyena 可跟踪为性能线索，报告的是长序列训练速度及缩小版 RoseTTAFold3 的结构消融，尚无本项目可核的酶双底物反应几何基准。<a href="https://arxiv.org/abs/2611.35055">TriHyena 预印本</a></p>
+<h2>5. UGT 与糖基转移</h2>
+<h3>桔梗 UGT 的 3-O 糖基化选择性与动力学</h3>
+<p><strong>2026-11-12 · Journal of Agricultural and Food Chemistry · 可读。</strong> <em>Functional Characterization and Structure-Guided Mutational Analysis of PgUGT71B20, a Flavonoid Glycosyltransferase from Platycodon grandiflorus</em>。ACS 注册摘要和 11-12 在线元数据，11-25 为卷期。</p>
+<p>组织代谢物、转录组与 UGT 筛选后开展供受体谱和突变实验，考察黄酮 3-O 位点。六种供体中偏好 UDP-葡萄糖，UDP-木糖仅弱转化。效率升高主要来自表观 Km 降低。供受体与测定条件限定适用范围。对接和 MM/PBSA 的解释需与酶学证据分开。</p>
+<p>补入大库的相关底物与位点阳性对照，附带低反应类别。 <a href="https://pubmed.ncbi.nlm.nih.gov/43082082/">原文</a></p>
+<h3>蔗糖磷酸化酶对杨梅素的区域选择性糖基化</h3>
+<p><strong>2026-11-17 · Enzyme and Microbial Technology · 可读。</strong> <em>Engineering of sucrose phosphorylase for regioselective synthesis of myricetin glycosides: Substrate recognition and catalytic mechanism</em>。PubMed 11-17 在线记录与出版社摘要。</p>
+<p>作者比较黄酮受体并按结构提出位点，实测突变体并表征产物的糖基化位点。4.1 倍为酶学效率比，92.3% 为优化条件下的终点转化。蔗糖磷酸化酶的供体体系与 UGT 不同，底物位点偏好也需要逐酶分开。</p>
+<p>用于保留同类黄酮不同位点产物的对照思路。 <a href="https://pubmed.ncbi.nlm.nih.gov/43056993/">原文</a></p>
+<h3>酶促活性聚合调控天然多糖分子量</h3>
+<p><strong>2026-11-25 · Nature · 可读。</strong> <em>Enzymatic living polymerization for polysaccharide synthesis</em>。Nature 出版社正文和图 1。</p>
+<p>作者用机理实验和计算将引发剂的弱结合、活性与休眠状态交换和链长分布联系起来。正文图 1 比较引发剂亲和力与早期低聚物分布，另报告分子量表征数据。最高分子量与最低分散度是报道范围，逐产品比较时应核对具体样品、方法与分布。</p>
+<p>适用于多糖过程设计参考，与小分子 UGT 受体筛选的终点分开。 <a href="https://www.nature.com/articles/s41586-026-11304-x">原文</a> <a href="https://doi.org/10.6084/m9.figshare.34394421">作者资源</a></p>
+<p>站内白名单优先增加能确定的受体位点和条件证据。这三项分别对应 UDP 供体酶、蔗糖磷酸化酶和多糖聚合，比较产物范围前先确认供体和反应终点。</p>
+<h2>6. 蛋白表达与溶解度</h2>
+<h3>PET 水解酶的可溶表达与活性联合优化</h3>
+<p><strong>2026-11-24 · Bioresource Technology · 必读。</strong> <em>Multi-strategy engineering boosting soluble expression of PET hydrolase in E. coli</em>。PubMed 首次在线题录与出版社摘要。</p>
+<p>作者组合分泌通路、溶解度标签和表面替换，并分别考察表达、降解与热稳定性。作者报告变体热稳定性维持且 PET 解聚表现改善。粗酶在白、黑纯聚酯织物上的读数分别为 20 小时 98.9% 与 24 小时 82.2%。摘要未交代所有归一化分母。不同织物和时间不可直接并排解释为内在酶活。</p>
+<p>可借鉴将可溶得率、单位酶量活性、热稳定性和粗酶制程分别登记。 <a href="https://pubmed.ncbi.nlm.nih.gov/43078160/">原文</a></p>
+<p>另有丙酮酸激酶复性预印本在一项体系中报告可溶、接近天然表观物理性质但未检出活性的组分，约 31%，95% 置信区间半宽为 17.9 个百分点。该研究用化学变性后复性，适合读作溶解与活性分离的案例，不能用于估计常规异源表达中出现该组分的比例。<a href="https://www.biorxiv.org/content/10.64898/2026.11.24.769006v1">预印本</a></p>
+<h2>7. 代谢工程</h2>
+<h3>OMIX 联合预测多种代谢干预</h3>
+<p><strong>2026-11-25 · Briefings in Bioinformatics · 可读。</strong> <em>OMIX: predicting optimal metabolic interventions with mixed modes for enhanced microbial production</em>。Briefings in Bioinformatics 期刊在线日期与出版社注册摘要。</p>
+<p>在一个优化框架下组合不同干预方式，无需预先指定参考通量，并使用定制求解方法。作者在三个产物案例报告预测改进与数值稳健性。当前核查是模型结果，未核对应菌株验证。从通量操作到基因或调控实现仍需独立映射，特别是在有同工酶或多复合反应时。</p>
+<p>可与上一期酶约束和蛋白分配模型互补，先比较相同约束下的可行解。 <a href="https://academic.oup.com/bib/article/27/6/bbag635/9122870">原文</a></p>
+<h3>用多表型约束评测生成式动力学参数</h3>
+<p><strong>2026-11-27 · bioRxiv · 预印本 · 可读。</strong> <em>A Benchmark for Generative Modeling of High-Dimensional Enzyme Kinetic Parameters of Metabolic Networks</em>。bioRxiv 官方 v1 摘要。</p>
+<p>在可行的大肠杆菌模型参数上等容量比较 VAE、Wasserstein GAN 和 RealNVP。用动态稳定性与已有实验表型评估。富集倍数衡量生成参数组合通过模型判据的相对频率，并随模型和条件形式变化。参数可辨识性、绝对命中比例和用于留出验证的条件需要看正文。</p>
+<p>比较后续模型时保留落地表型和参数不确定性，避免将参数点估计视为体外测量。 <a href="https://www.biorxiv.org/content/10.64898/2026.11.25.769162v1">原文</a></p>
+<h3>酶约束模型指导酵母酪醇生产</h3>
+<p><strong>2026-11-25 · bioRxiv · 预印本 · 可读。</strong> <em>Designing a Saccharomyces cerevisiae Cell Factory for the Overaccumulation of Tyrosol using Rational Design and Genome-Scale Metabolic Modeling Approaches</em>。bioRxiv 官方 v1 摘要。</p>
+<p>作者以酶约束全基因组模型提出候选基因靶点，随后在以葡萄糖为主的体系验证。摘要记录终株滴度和反应器规模，未给全部模型预测靶点的逐项命中率、对照滴度或碳收率。酵母酪醇过程不能直接移植至大肠杆菌吲哚或靛蓝。</p>
+<p>可用于设计芳香族通路的模型到菌株对照框架。 <a href="https://www.biorxiv.org/content/10.64898/2026.11.23.768537v1">原文</a></p>
+<p>对目标大肠杆菌芳香族路线，目前仍欠缺不同干预可直接比较的同条件数据。酵母案例提供实验闭环，OMIX 提供混合干预的模型设计。应分开解读这两种证据。</p>
+<h2>8. 新工具与资源</h2>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>输入</th>
+<th>输出</th>
+<th>获取与许可</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Enzymado</td>
+<td>任务数据、蛋白与底物表示</td>
+<td>按任务与切分得到的对比结果</td>
+<td>作者仓库列 MIT，数据另查来源</td>
+<td>用任务数据卡建立可比回测。<a href="https://github.com/chemcognition-lab/enzymado-benchmark">作者仓库</a></td>
+</tr>
+<tr>
+<td>EnzDecomp</td>
+<td>同条件酶×底物矩阵与口袋相关特征</td>
+<td>行列主效应和配对排序</td>
+<td>正文称计划在发表时公开相关资源</td>
+<td>可先独立实现简单主效应基线。<a href="https://arxiv.org/html/2611.35545v1">正文</a></td>
+</tr>
+<tr>
+<td>OMIX</td>
+<td>代谢模型、生产与干预约束</td>
+<td>混合干预策略</td>
+<td>许可与可运行实现待核</td>
+<td>审核与现有 FBA 或酶约束基线的比较条件。<a href="https://doi.org/10.1093/bib/bbag635">论文</a></td>
+</tr>
+<tr>
+<td>OrganiZymeDB</td>
+<td>酶、实验体系、溶剂及条件</td>
+<td>既有酶活与稳定性读数</td>
+<td>公开查询，使用前查数据许可</td>
+<td>分清有机溶剂稳定性、热稳定性和可溶表达。<a href="https://organizymedb.org/">数据库</a></td>
+</tr>
+</tbody></table>
+<h3>OrganiZymeDB 汇总酶的有机溶剂耐受实测</h3>
+<p><strong>2026-11-05 · Nucleic Acids Research · 可读。</strong> <em>OrganiZymeDB: a comprehensive database of enzyme stability and function in the presence of organic solvents</em>。期刊在线元数据与出版社注册摘要。</p>
+<p>人工整理酶活或稳定性、溶剂体积分数、混合体系、pH、温度、底物与生产方式等字段。28,121 是测量记录数。一个酶、论文或实验条件可对应多条记录。溶剂耐受、热稳定与可溶表达终点需分开，机器学习划分要控制重复论文、蛋白和测量条件。</p>
+<p>加入有机介质酶学数据的取证工具箱。 <a href="https://doi.org/10.1093/nar/gkag1069">原文</a> <a href="https://organizymedb.org/">作者资源</a></p>
+<h2>9. 本周阅读顺序</h2>
+<ul>
+<li><strong>必读。</strong> 第 1 栏五项。优先看 Enzymado 的分任务结论、EnzDecomp 表 S2，以及锌酶挖掘的实际测试分母。</li>
+<li><strong>可读。</strong> 桔梗 UGT、连接／水解门控、酶促多糖聚合、Stetter 反应挖掘、高维动力学参数基准、酵母酪醇和 OMIX。</li>
+<li><strong>暂缓采用。</strong> 仅有结构置信度或计算打分改进的结果，先等待可回溯的目标活性、产物或分布外测量。期刊重刊与已有工作的卷期变动已按版本记录。</li>
+</ul>
+<h2>10. 对当前项目可立即尝试的 3 件事</h2>
+<p>以下只涉及已有资料与数据审查。本轮未开展科研计算、远程运行或实验。</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>输入与对照</th>
+<th>交付与验收</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>审查底物特异性候选</td>
+<td>已有完整酶×受体测定矩阵，保留同条件阳性、实测阴性与缺测。以原排序和简单主效应为对照</td>
+<td>对已确定的全体按同一规则形成表格，分别报告同酶底物排序、同底物找酶、产物位点证据及缺测分母</td>
+</tr>
+<tr>
+<td>清点可溶表达证据</td>
+<td>现有同一宿主、构建体与测定的批次记录，对照亲本和已知阴性</td>
+<td>每条都能溯源到可溶蛋白量、单位酶量活性或两者的缺测原因，粗酶信号和纯酶读数分列</td>
+</tr>
+<tr>
+<td>核查芳香途径模型的可验证性</td>
+<td>目标底盘的现有摄取、生长、分泌与产物记录，整理传统 FBA、酶约束与混合干预的输入差异</td>
+<td>形成条件表和同输入比较计划，标出能区分预测的外部表型，并列全体可评条件与例外</td>
+</tr>
+</tbody></table>
+<h2>11. 潜在研究机会</h2>
+<ul>
+<li>将反应选择性写成竞争产物和绝对速率的成对数据，以相同条件的阴性为重要信息。</li>
+<li>比较同一模型表示的不同预测头，并用留出亲本、底物骨架与时间的对照检验排名是否可迁移。</li>
+<li>用已有外部生理数据和独立测量区分酶约束模型的等效参数解，报告靶点预测的一致性。</li>
+</ul>
+<h2>12. 本周科研决策建议</h2>
+<ul>
+<li><strong>立即跟进。</strong> 对照 EnzDecomp 的行、列和平衡准确率定义，读取 Enzymado 的实际任务切分。把已核实的 UGT 数据加入取证清单。</li>
+<li><strong>加入工具箱。</strong> 保存 Enzymado 数据卡和 OrganiZymeDB，保留可回溯版本。</li>
+<li><strong>继续观察。</strong> Adaptive Representations 的逐轮预算与绝对覆盖、锌酶的后续候选分母、OMIX 的实际菌株验证。</li>
+<li><strong>暂缓采用。</strong> 不据模型拟合参数、结合评分或产物比值直接更改靶点优先级，先确认对应测量终点。</li>
+</ul>
+<p><strong>检索覆盖。</strong> bioRxiv 逐日分页 30 天共 6,542 条版本记录，主题初筛 354 条。本周窗口为 1,298 条版本记录和 69 条主题命中。PubMed 定向检索拉取 581 条题录，arXiv 官方定向查询 43 条，Crossref 周内主题查询返回 36 条。随后逐项核对期刊在线日期、作者项目页和跨方向关键词。ChemRxiv 官方接口返回 HTTP 403，已做定向索引补查，官方目录覆盖不完整。至检索时 bioRxiv 的 11 月 30 日尚未返回当天记录。</p>
+</div>
+</div>
+</body>
+</html>
