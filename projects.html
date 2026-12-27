@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>项目阅读清单 · 酶科研雷达</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --surface: #fff;
+  --muted: #f5f7fa;
+  --text: #1a2430;
+  --subtle: #475569;
+  --line: #dce3ee;
+  --link: #245bc4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #13171d;
+    --muted: #1d2430;
+    --text: #edf2fa;
+    --subtle: #b2bfd3;
+    --line: #364152;
+    --link: #9bbcff;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font: 16px/1.65 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { width: min(100%, 850px); margin: auto; padding: 28px 24px 64px; }
+a { color: var(--link); text-underline-offset: 3px; }
+h1 { font-size: clamp(25px, 4vw, 34px); margin: 10px 0 3px; line-height: 1.3; }
+h2 { font-size: clamp(21px, 3vw, 26px); margin: 0 0 4px; line-height: 1.4; }
+h3 { font-size: 17px; margin: 0 0 4px; line-height: 1.5; }
+p { margin: 0; }
+small, .subtle { color: var(--subtle); }
+header { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end;
+  margin: 18px 0 8px;
+}
+.project-select { display: grid; gap: 4px; flex: 1 1 280px; min-width: 0; font-size: 14px; font-weight: 600; }
+select, .load-file {
+  min-height: 42px; max-width: 100%; border: 1px solid var(--line); background: var(--surface);
+  color: var(--text); padding: 6px 10px; border-radius: 8px; font: inherit;
+}
+.load-file {
+  display: inline-flex; align-items: center; position: relative; cursor: pointer; font-size: 14px;
+}
+.load-file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+:focus-visible, .load-file:focus-within { outline: 2px solid var(--link); outline-offset: 3px; }
+#status { min-height: 1.4em; font-size: 13px; color: var(--subtle); margin-bottom: 12px; }
+#empty { padding: 16px; border-radius: 8px; background: var(--muted); }
+.reading-brief { border-radius: 8px; padding: 15px 16px; background: var(--muted); }
+ol { margin: 3px 0 0; padding: 0; list-style: none; counter-reset: reading; }
+li { display: grid; grid-template-columns: 27px minmax(0, 1fr); gap: 9px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+li::before { counter-increment: reading; content: counter(reading) "."; color: var(--subtle); font-variant-numeric: tabular-nums; }
+article { min-width: 0; overflow-wrap: anywhere; }
+.paper { font-size: 14px; color: var(--subtle); margin-bottom: 6px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; margin-top: 7px; }
+@media (max-width: 540px) {
+  main { padding: 20px 15px 44px; }
+  li { grid-template-columns: 20px minmax(0, 1fr); gap: 6px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="https://ruiqiu0111-dot.github.io/enzyme-research-radar/">← 酶科研雷达</a>
+    <h1>项目阅读清单</h1>
+    <p class="subtle">每项选读对应一个研究问题，按项目查看。</p>
+  </header>
+  <div class="toolbar">
+    <label class="project-select" id="selection" hidden>选择项目
+      <select id="project"></select>
+    </label>
+    <label class="load-file" id="loader">导入项目清单
+      <input id="project-file" type="file" accept=".json,application/json" aria-label="导入项目清单 JSON">
+    </label>
+  </div>
+  <p id="status" role="status"></p>
+  <p id="empty" hidden>从本机选择项目清单 JSON。导入的数据保存在当前浏览器。</p>
+  <section id="reading" aria-labelledby="project-title" hidden>
+    <div class="reading-brief">
+      <h2 id="project-title"></h2>
+      <p id="project-goal"></p>
+    </div>
+    <ol id="articles"></ol>
+  </section>
+</main>
+<script id="embedded-projects" type="application/json">null</script>
+<script>
+'use strict';
+
+const catalogHome = 'https://ruiqiu0111-dot.github.io/enzyme-research-radar/';
+const storageKey = 'radar-project-reading-v1';
+const embedded = JSON.parse(document.getElementById('embedded-projects').textContent);
+const fromFile = !!embedded;
+const select = document.getElementById('project');
+const upload = document.getElementById('project-file');
+const status = document.getElementById('status');
+const list = document.getElementById('articles');
+let collection;
+
+function validText(value, max) {
+  return typeof value === 'string' && value.trim().length > 0 && value.length <= max;
+}
+
+function httpsUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
+function readCollection(input) {
+  if (input?.version !== 1 || !Array.isArray(input.projects) || input.projects.length < 1 || input.projects.length > 100) {
+    throw new Error('无法识别项目清单格式。');
+  }
+  const ids = new Set();
+  for (const project of input.projects) {
+    if (!/^[a-z0-9-]{1,45}$/.test(project?.id || '') || ids.has(project.id) ||
+        !validText(project.name, 120) || !validText(project.goal, 450) ||
+        !Array.isArray(project.articles) || project.articles.length < 3 || project.articles.length > 5) {
+      throw new Error('每个项目须有独立名称、目标和 3–5 篇选读。');
+    }
+    ids.add(project.id);
+    for (const paper of project.articles) {
+      if (!validText(paper?.title, 300) || !validText(paper.venue, 120) ||
+          !validText(paper.question, 240) || !validText(paper.use, 680) ||
+          !validText(paper.evidence, 80) || !validText(paper.url, 900) ||
+          !httpsUrl(paper.url) || (paper.entryId !== undefined && !validText(paper.entryId, 350))) {
+        throw new Error('有选读缺少问题、用途、出处或有效链接。');
+      }
+    }
+  }
+  return input;
+}
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function link(text, href) {
+  const a = element('a', text);
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+
+function renderProject() {
+  const project = collection.projects.find(item => item.id === select.value);
+  document.getElementById('project-title').textContent = project.name;
+  document.getElementById('project-goal').textContent = project.goal;
+  list.replaceChildren(...project.articles.map(paper => {
+    const links = element('div', '', 'links');
+    links.append(link('查看出处 ↗', paper.url));
+    if (paper.entryId) links.append(link('文献库详情 ↗', catalogHome + '#entry-' + encodeURIComponent(paper.entryId)));
+    const article = document.createElement('article');
+    article.append(
+      element('h3', paper.question),
+      element('p', paper.title + ' · ' + paper.venue + ' · ' + paper.evidence, 'paper'),
+      element('p', paper.use, 'paper-use'),
+      links
+    );
+    const li = document.createElement('li');
+    li.append(article);
+    return li;
+  }));
+}
+
+function showCollection(value) {
+  collection = value;
+  document.getElementById('empty').hidden = !!value;
+  document.getElementById('selection').hidden = !value;
+  document.getElementById('reading').hidden = !value;
+  if (!value) return;
+  select.replaceChildren(...value.projects.map(project => new Option(project.name, project.id)));
+  const total = value.projects.reduce((sum, project) => sum + project.articles.length, 0);
+  status.textContent = value.projects.length + ' 个项目 · ' + total + ' 条选读';
+  renderProject();
+}
+
+select.addEventListener('change', renderProject);
+upload.addEventListener('change', async () => {
+  const file = upload.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 1024 * 1024) throw new Error('项目清单超过 1 MB。');
+    const incoming = readCollection(JSON.parse(await file.text()));
+    showCollection(incoming);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(incoming));
+    } catch {
+      status.textContent += ' · 当前浏览器无法持久保存，可再次导入。';
+    }
+  } catch (error) {
+    status.textContent = error instanceof SyntaxError ? '这个文件不是可读取的 JSON 清单。' : error.message;
+  } finally {
+    upload.value = '';
+  }
+});
+
+try {
+  const data = fromFile ? embedded : JSON.parse(localStorage.getItem(storageKey) || 'null');
+  showCollection(data ? readCollection(data) : null);
+} catch {
+  showCollection(null);
+  status.textContent = '无法读取上次的项目清单，可重新导入。';
+}
+document.getElementById('loader').hidden = fromFile;
+</script>
+</body>
+</html>
