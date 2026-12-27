@@ -32,10 +32,12 @@
   .stats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
   .stat { font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
   .stat b { font-weight: 500; color: var(--text-1); }
+  .focus-views { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+  .focus-views .btn { min-height: 38px; font-size: 14px; font-weight: 600; }
 
   .toolbar {
     position: sticky; top: 0; z-index: 20;
-    margin: 20px -8px 0; padding: 10px 8px;
+    margin: 8px -8px 0; padding: 10px 8px;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
     border-radius: 0 0 10px 10px;
@@ -110,6 +112,7 @@
   .week-head .w { font-size: 15.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
   .week-head .n { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
   .week-head .rep { margin-left: auto; font-size: 12px; color: var(--accent); text-decoration: none; }
+  button.rep { padding: 2px 0; border: 0; background: transparent; }
   .week-head .rep:hover { text-decoration: underline; }
 
   .entry { padding: 15px 12px; border-bottom: 1px solid var(--border); scroll-margin-top: 80px; }
@@ -227,9 +230,19 @@
     <a class="btn primary" id="current-report" hidden>最新周报 →</a>
   </header>
 
+  <nav class="focus-views" id="focus-views" aria-label="文献范围">
+    <button class="btn" type="button" data-mode="focus">本期关注</button>
+    <button class="btn" type="button" data-mode="engineering">酶改造</button>
+    <button class="btn" type="button" data-mode="screening">酶挖掘与筛选</button>
+    <button class="btn" type="button" data-mode="tools">工具与技术</button>
+    <button class="btn" type="button" data-mode="all">全部文献</button>
+  </nav>
+
   <div class="toolbar">
     <div class="toolbar-top">
       <input id="q" type="search" placeholder="搜索标题、DOI、结果、标签或笔记" aria-label="搜索文献">
+      <button class="btn" type="button" id="all-search" hidden>搜全库</button>
+      <button class="btn" type="button" id="quick-evidence" aria-pressed="false">有实测</button>
       <button class="btn" id="toggle" aria-controls="filters" aria-expanded="false">筛选</button>
     </div>
     <div class="filters" id="filters" hidden>
@@ -267,7 +280,6 @@
   </div>
 
   <div class="shortcuts" id="shortcuts" role="group" aria-label="快速筛选">
-    <button class="btn" data-mode="all">全部</button>
     <button class="btn" data-mode="latest-must">本期必读</button>
     <button class="btn" data-mode="latest">最近收录</button>
     <button class="btn" data-mode="unread">必读未读</button>
@@ -7595,6 +7607,7 @@ var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"repor
 (function () {
   var DATA = JSON.parse(document.getElementById('radar-data').textContent);
   var CAT_ORDER = ['必读', '可读', '观察', '历史补课', '其他', '忽略'];
+  var CAT_RANK = new Map(CAT_ORDER.map(function (name, index) { return [name, index]; }));
   var CAT_CLASS = { '必读': 'cat-must', '可读': 'cat-read', '观察': 'cat-watch', '历史补课': 'cat-hist', '其他': 'cat-other', '忽略': 'cat-other' };
   var DIR_ORDER = ['突变设计','活性与动力学','酶动力学参数预测','热稳定性','溶解度与表达','耐受与转运','选择性与特异性','新酶与新功能设计','酶挖掘','高通量筛选','通路组装与产量','结构与构象','蛋白结构与酶–底物复合物预测','底物结合与口袋','催化机理与量子力学/分子力学','功能注释与预测','基准与方法学'];
   var METH_ORDER = ['人工智能模型','物理模拟','定向进化与筛选','理性与半理性设计','实验表征','数据库与工具','综述与批评'];
@@ -7662,12 +7675,13 @@ var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"repor
   }
 
   // ---- stats ----
-  var weeks = {}, must = 0;
-  DATA.forEach(function (e) { weeks[e.week] = true; if (e.cat === '必读') must++; });
+  var weeks = {};
+  DATA.forEach(function (e) { weeks[e.week] = true; });
   var weekList = Object.keys(weeks).sort().reverse();
   var reportDates = Object.keys(REPORTS).sort().reverse();
   var latestReport = reportDates[0] || weekList[0];
   var presets = {
+    focus: { week: latestReport }, engineering: {}, screening: {}, tools: {},
     all: {}, 'latest-must': { week: latestReport, cat: '必读' }, latest: { week: weekList[0] },
     unread: { cat: '必读', mark: '未读' }, star: { mark: '精读' }, notes: {}, removed: {}
   };
@@ -7681,7 +7695,6 @@ var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"repor
   function updateStats() {
     document.getElementById('stats').innerHTML =
       '<span class="stat"><b>' + DATA.length + '</b> 篇文献</span>' +
-      '<span class="stat"><b>' + must + '</b> 篇必读</span>' +
       '<span class="stat"><b>' + reportDates.length + '</b> 期周报</span>';
   }
   updateStats();
@@ -7697,6 +7710,9 @@ var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"repor
   });
   var evidenceSelect = document.getElementById('evidence-filter');
   var checkedSelect = document.getElementById('checked-filter');
+  var quickEvidence = document.getElementById('quick-evidence');
+  var allSearch = document.getElementById('all-search');
+  var searchInput = document.getElementById('q');
   function evidenceOptions(select, label, values, key) {
     select.add(new Option(label, '全部'));
     values.forEach(function (value) { select.add(new Option(value)); });
@@ -7775,10 +7791,59 @@ var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"repor
     ].join(' '))];
   }));
 
+  var ENGINEERING_DIRECTIONS = ['突变设计', '新酶与新功能设计', '生成式酶设计'];
+  var ENZYME_PROPERTIES = ['活性与动力学', '热稳定性', '溶解度与表达', '选择性与特异性'];
+  var SCREENING_DIRECTIONS = ['酶挖掘', '高通量筛选'];
+  var PREDICTION_DIRECTIONS = ['酶动力学参数预测', '功能注释与预测', '蛋白结构与酶–底物复合物预测'];
+  var STRUCTURE_DIRECTIONS = ['结构与构象', '底物结合与口袋', '催化机理与量子力学/分子力学'];
+  var focusLabels = { engineering: '酶改造', screening: '酶挖掘与筛选', tools: '工具与技术' };
+  var focusOrder = Object.keys(focusLabels);
+
+  function hasTag(tags, selected) {
+    return selected.some(function (tag) { return tags.includes(tag); });
+  }
+
+  function hasExperiment(entry) {
+    return (entry.review?.evidence?.types || []).some(function (type) { return EXPERIMENTS.includes(type); });
+  }
+
+  function getTopics(entry) {
+    var dirs = entry.dirs, methods = entry.meths;
+    var pathway = dirs.includes('通路组装与产量');
+    var property = hasTag(dirs, ENZYME_PROPERTIES);
+    var engineering = hasTag(dirs, ENGINEERING_DIRECTIONS) ||
+      (!pathway && property && hasTag(methods, ['理性与半理性设计', '定向进化与筛选']));
+    var screening = hasTag(dirs, SCREENING_DIRECTIONS);
+    var prediction = hasTag(dirs, PREDICTION_DIRECTIONS);
+    var model = hasTag(methods, ['人工智能模型', '生成模型']);
+    var reusableTool = methods.includes('数据库与工具') && (!pathway || engineering || screening);
+    var tools = reusableTool ||
+      (!pathway && prediction) ||
+      (model && (engineering || screening || (!pathway && property))) ||
+      dirs.includes('高通量筛选') ||
+      (!pathway && dirs.includes('基准与方法学') &&
+        (engineering || screening || property || hasTag(dirs, STRUCTURE_DIRECTIONS)));
+    return { engineering: engineering, screening: screening, tools: tools };
+  }
+
+  var topics = new Map(DATA.map(function (entry) { return [entry.id, getTopics(entry)]; }));
+
+  function focusSection(entry) {
+    var area = topics.get(entry.id);
+    if (hasExperiment(entry)) {
+      if (area.engineering) return 'engineering';
+      if (area.screening) return 'screening';
+    }
+    return area.tools ? 'tools' : (area.engineering ? 'engineering' : 'screening');
+  }
+
   function match(e) {
     var removed = !!(marks[e.id] && marks[e.id].removed);
     if (mode === 'removed' ? !removed : removed) return false;
     if (mode === 'notes' && !(marks[e.id] && marks[e.id].note)) return false;
+    var area = topics.get(e.id);
+    if (mode === 'focus' && !focusOrder.some(function (key) { return area[key]; })) return false;
+    if (Object.hasOwn(focusLabels, mode) && !area[mode]) return false;
     if (state.cat !== '全部' && e.cat !== state.cat) return false;
     if (state.week !== '全部' && e.week !== state.week) return false;
     if (state.dir !== '全部' && e.dirs.indexOf(state.dir) === -1) return false;
@@ -7787,7 +7852,7 @@ var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"repor
     if (state.mark === '未读' && (marks[e.id] && marks[e.id].read)) return false;
     var evidence = e.review?.evidence;
     var types = evidence?.types || [];
-    if (state.evidence === '有实测' && !types.some(function (type) { return EXPERIMENTS.includes(type); })) return false;
+    if (state.evidence === '有实测' && !hasExperiment(e)) return false;
     if (state.evidence !== '全部' && state.evidence !== '有实测' && !types.includes(state.evidence)) return false;
     if (state.checked !== '全部' && evidence?.checked !== state.checked) return false;
     if (state.q) {
@@ -7833,6 +7898,15 @@ var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"repor
     }
     var label = e.link_label?.replace(/\s*↗$/, '') || (/^https?:\/\//i.test(e.id) ? '官方页面' : e.id);
     return externalLink(paperUrl(e), label, 'btn paper-link reference-link');
+  }
+
+  function projectReference(e) {
+    var project = [e.review?.additional_source, e.review?.source].find(function (url) {
+      return /^https:\/\/(?:github\.com|gitlab\.com|huggingface\.co)\/[^/?#]+\/[^/?#]+/i.test(url || '');
+    });
+    var identifier = e.display_id || e.id.split(/[\s（(]/)[0];
+    if (!project || (project === paperUrl(e) && !/^10\.\d{4,}\//.test(identifier))) return '';
+    return externalLink(project, '项目与代码', 'btn paper-link');
   }
 
   function markButtons(e, includeRead) {
@@ -7890,6 +7964,12 @@ var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"repor
   }
 
   listEl.addEventListener('click', function (ev) {
+    var section = ev.target.closest('button[data-focus-topic]');
+    if (section) {
+      setMode(section.dataset.focusTopic, state);
+      document.querySelector('#focus-views [aria-pressed="true"]').focus();
+      return;
+    }
     var b = ev.target.closest('button.tag');
     if (b) {
       var cardId = b.closest('.entry').id;
@@ -8039,6 +8119,7 @@ var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"repor
     var status = readingStatus(mk);
     var result = e.review?.highlight || e.review?.results;
     var preview = result || e.review?.content || e.disp || e.detail || '';
+    var application = mode === 'tools' && e.review?.application;
     var evidence = e.review?.evidence;
     var evidenceText = (evidence?.types || []).concat(evidence?.checked || []).join(' · ');
     return '<article class="entry" id="entry-' + encodeURIComponent(e.id) + '">' +
@@ -8047,20 +8128,56 @@ var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"repor
       (mk.note ? '<span>有笔记</span>' : '') + '</div>' +
       '<h3 class="entry-title"><button type="button" class="title-button" data-open="' + esc(e.id) + '">' + esc(e.title) + '</button>' + publicationVenue(e) + '</h3>' +
       (preview ? '<p class="key-result"><strong>' + (result ? '关键结果' : '主要内容') + '</strong>' + esc(preview) + '</p>' : '') +
+      (application ? '<p class="key-result tool-application"><strong>可用在</strong>' + esc(application) + '</p>' : '') +
       (evidenceText ? '<p class="evidence-line"><strong>证据</strong>' + esc(evidenceText) + '</p>' : '') +
       tagHtml(e) +
-      '<div class="entry-actions">' + cardReference(e) + markButtons(e, false) + '</div></article>';
+      '<div class="entry-actions">' + cardReference(e) + projectReference(e) + markButtons(e, false) + '</div></article>';
+  }
+
+  function priority(a, b) {
+    return (CAT_RANK.get(a.cat) ?? CAT_ORDER.length) - (CAT_RANK.get(b.cat) ?? CAT_ORDER.length) ||
+      Number(hasExperiment(b)) - Number(hasExperiment(a));
+  }
+
+  function isPreset() {
+    return Object.keys(defaults).every(function (key) {
+      return state[key] === (presets[mode][key] ?? defaults[key]);
+    });
+  }
+
+  function renderFocus(items) {
+    var sections = new Map(focusOrder.map(function (key) { return [key, []]; }));
+    items.forEach(function (entry) { sections.get(focusSection(entry)).push(entry); });
+    var entries = [];
+    var compact = isPreset();
+    var html = focusOrder.map(function (key) {
+      var group = sections.get(key).sort(priority);
+      if (!group.length) return '';
+      var shown = compact ? group.slice(0, 3) : group;
+      var more = shown.length < group.length ? '<button type="button" class="rep" data-focus-topic="' + key +
+        '" aria-label="查看本期' + focusLabels[key] + '文献">查看本期 →</button>' : '';
+      entries.push(...shown);
+      return '<h2 class="week-head"><span class="w">' + focusLabels[key] +
+        '</span><span class="n">' + group.length + ' 篇</span>' + more + '</h2>' + shown.map(renderCard).join('');
+    }).join('');
+    visibleEntries = entries;
+    return html;
   }
 
   function render() {
     var removedButton = document.querySelector('#shortcuts button[data-mode="removed"]');
     removedButton.textContent = '已删除 (' + removedCount() + ')';
+    document.querySelectorAll('#focus-views button[data-mode]').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    });
     document.querySelectorAll('#shortcuts button[data-mode]').forEach(function (button) {
-      var chosen = button.dataset.mode === mode && Object.keys(defaults).every(function (key) {
-        return state[key] === (presets[mode][key] ?? defaults[key]);
-      });
+      var chosen = button.dataset.mode === mode && isPreset();
       button.setAttribute('aria-pressed', String(chosen));
     });
+    quickEvidence.setAttribute('aria-pressed', String(state.evidence === '有实测'));
+    allSearch.hidden = mode === 'all' || !state.q;
+    var scope = mode === 'focus' ? '本期关注' : focusLabels[mode];
+    searchInput.placeholder = scope ? '在' + scope + '中搜索' : '搜索标题、DOI、结果、标签或笔记';
 
     var byWeek = {};
     DATA.forEach(function (e) {
@@ -8069,22 +8186,31 @@ var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"repor
       byWeek[e.week].push(e);
     });
     var groups = Object.keys(byWeek).sort().reverse();
-    visibleEntries = groups.flatMap(function (w) { return byWeek[w]; });
+    visibleEntries = groups.flatMap(function (w) { return scope ? byWeek[w].sort(priority) : byWeek[w]; });
+    var matchingCount = visibleEntries.length;
+    var focusHtml = mode === 'focus' && groups.length === 1 ? renderFocus(visibleEntries) : null;
     syncSavedShortcuts();
     var filterLabels = ['week', 'cat', 'dir', 'meth', 'mark', 'evidence', 'checked'].map(function (key) {
       return state[key];
     }).filter(function (value) { return value !== '全部'; });
     var countEl = document.getElementById('count');
-    var countText = '显示 ' + visibleEntries.length + ' / ' + DATA.length + ' 篇' +
+    var denominator = focusHtml === null ? DATA.length : matchingCount;
+    var countText = (scope ? scope + ' · ' : '') + '显示 ' + visibleEntries.length + ' / ' + denominator + ' 篇' +
       (filterLabels.length ? ' · ' + filterLabels.join(' / ') : '');
     if (countEl.textContent !== countText) countEl.textContent = countText;
-    document.getElementById('reset').hidden = mode === 'all' && !state.q && !filterLabels.length;
+    document.getElementById('reset').hidden = isPreset();
 
     if (!groups.length) {
       var message = mode === 'removed' && !removedCount() ? '目前没有已删除的文献。' :
         mode === 'latest-must' && !state.q && filterLabels.length === 2 ? '本期暂无可显示的必读文献，可查看最新周报。' :
-        '没有匹配的文献。试试清空筛选或换一个关键词。';
+        mode === 'focus' && !state.q && filterLabels.length === 1 ? '本期没有匹配的关注条目，可切换主题或浏览全部文献。' :
+        '没有匹配的文献。可以调整筛选，或到全部文献中搜索。';
       listEl.innerHTML = '<div class="empty">' + message + '</div>';
+      return;
+    }
+
+    if (focusHtml !== null) {
+      listEl.innerHTML = focusHtml;
       return;
     }
 
@@ -8234,9 +8360,22 @@ var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"repor
     var shortcut = ev.target.closest('[data-mode]');
     if (shortcut) setMode(shortcut.dataset.mode);
   });
+  document.getElementById('focus-views').addEventListener('click', function (ev) {
+    var button = ev.target.closest('button[data-mode]');
+    if (button) setMode(button.dataset.mode, { q: searchInput.value });
+  });
+  quickEvidence.addEventListener('click', function () {
+    state.evidence = state.evidence === '有实测' ? '全部' : '有实测';
+    evidenceSelect.value = state.evidence;
+    render();
+  });
+  allSearch.addEventListener('click', function () {
+    setMode('all', { q: searchInput.value });
+    searchInput.focus();
+  });
   document.getElementById('reset').onclick = function () {
-    setMode('all');
-    document.getElementById('q').focus();
+    setMode(mode);
+    searchInput.focus();
   };
   document.getElementById('export').onclick = function () {
     refreshMarks();
@@ -8292,7 +8431,8 @@ var REPORTS = {"2026-09-30":"reports/weekly_2026-09-30.html","2026-10-05":"repor
     }
   }
   window.addEventListener('hashchange',locate);
-  render();locate();
+  setMode('focus');
+  locate();
 })();
 </script>
 </body>
